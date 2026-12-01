@@ -1,6 +1,5 @@
 #include <fstream>
-#import <iostream>
-#include <istream>
+#include <iostream>
 #include <string>
 #define MAX_VALUE 10000
 int main(int argc, char *argv[]) {
@@ -8,7 +7,6 @@ int main(int argc, char *argv[]) {
   int frequency[MAX_VALUE] = {0};
   std::string line;
   while (std::getline(input_file, line)) {
-    std::cout << line << std::endl;
     int number = std::stoi(line);
     frequency[number]++;
   }
@@ -24,7 +22,6 @@ int main(int argc, char *argv[]) {
     if (frequency_i == 0) {
       continue;
     }
-    std::cout << "i " << i << ":" << frequency_i << std::endl;
 
     if (frequency_i > high_values[2]) {
       high_values[0] = high_values[1];
@@ -42,9 +39,6 @@ int main(int argc, char *argv[]) {
 
       high_values[0] = frequency_i;
       high_indices[0] = i;
-    }
-    for (int j = 0; j < 3; j++) {
-      std::cout << high_indices[j] << ":" << high_values[j] << std::endl;
     }
   }
   std::cout << high_indices[0] * high_indices[1] * high_indices[2] << std::endl;
