@@ -109,7 +109,7 @@ public:
   }
 };
 
-string part1(const aoc::Input &input) {
+std::vector<Button> readButtons(const aoc::Input &input) {
   vector<Button> buttons;
   for (const string &line : input.lines) {
     stringstream ss(line);
@@ -118,6 +118,12 @@ string part1(const aoc::Input &input) {
       buttons.push_back(Button(s));
     }
   }
+  return buttons;
+}
+
+string part1(const aoc::Input &input) {
+  auto buttons = readButtons(input);
+
   unordered_set<int> current_reachable_numbers = {0};
   for (int i = 0; i < 3; ++i) {
     unordered_set<int> reachable_numbers(current_reachable_numbers.begin(),
@@ -139,14 +145,8 @@ string part1(const aoc::Input &input) {
 }
 
 string part2(const aoc::Input &input) {
-  vector<Button> buttons;
-  for (const string &line : input.lines) {
-    stringstream ss(line);
-    string s;
-    while (getline(ss, s, ' ')) {
-      buttons.push_back(Button(s));
-    }
-  }
+  auto buttons = readButtons(input);
+
   unordered_set<int> current_reachable_numbers = {0};
   for (;;) {
     unordered_set<int> reachable_numbers(current_reachable_numbers.begin(),
