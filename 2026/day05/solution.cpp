@@ -9,7 +9,7 @@ using namespace std;
 const vector<aoc::Example> EXAMPLES = {
     {.part = 1, .file = "example.txt", .expected = "4268"},
     // {.part = 1, .text = "abc", .expected = "42"},
-    {.part = 2, .file = "example.txt", .expected = ""},
+    {.part = 2, .file = "example.txt", .expected = "35332647"},
 };
 
 enum OPERATION { APPEND, MULT, DIVIDE, REPLACE, OCT, BACKSPACE };
@@ -139,6 +139,34 @@ string part1(const aoc::Input &input) {
 }
 
 string part2(const aoc::Input &input) {
-  (void)input;
-  return "";
+  vector<Button> buttons;
+  for (const string &line : input.lines) {
+    stringstream ss(line);
+    string s;
+    while (getline(ss, s, ' ')) {
+      buttons.push_back(Button(s));
+    }
+  }
+  unordered_set<int> current_reachable_numbers = {0};
+  for (;;) {
+    unordered_set<int> reachable_numbers(current_reachable_numbers.begin(),
+                                         current_reachable_numbers.end());
+    for (int start_number : current_reachable_numbers) {
+      for (Button b : buttons) {
+        int next = b.apply(start_number);
+        if (next <= 9999)
+          reachable_numbers.insert(next);
+      }
+    }
+    if (current_reachable_numbers.size() == reachable_numbers.size()) {
+      break;
+    }
+    current_reachable_numbers = reachable_numbers;
+  }
+
+  int result = 0;
+  for (int n : current_reachable_numbers) {
+    result += n;
+  }
+  return to_string(result);
 }
